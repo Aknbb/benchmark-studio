@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcel Sorter</title>
+  <link rel="stylesheet" href="sorter.css">
+  <script type="module" src="sorter.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <div>
+        <h1>Parcel Sorter</h1>
+        <p id="description">Watch parcels move through a 3D conveyor system.</p>
+      </div>
+      <p id="mode" class="mode"></p>
+    </header>
+    <div class="scene">
+      <canvas id="sorter" width="960" height="600" aria-label="Three-dimensional parcel conveyors"></canvas>
+      <p id="scene-status" class="scene-status" role="status">Loading scene…</p>
+    </div>
+    <footer class="toolbar">
+      <div class="summary">
+        <strong id="scene-name"></strong>
+        <p id="scene-facts"></p>
+      </div>
+      <div id="controls" class="controls" hidden>
+        <label for="preset">Scenario</label>
+        <select id="preset">
+          <option value="shared-light.json">Light sorting</option>
+          <option value="shared-billboards.json">Parcel handling · billboards</option>
+          <option value="shared-sorting.json">Sorting comparison</option>
+          <option value="shared-stress.json">High-density sorting</option>
+          <option value="web-inspection.json">Inspection sweep</option>
+        </select>
+        <button type="button" id="pause" aria-pressed="false">Pause</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

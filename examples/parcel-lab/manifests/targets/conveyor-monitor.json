@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "conveyor-monitor",
+  "version": "1.2.0",
+  "name": "Conveyor Monitor (Java)",
+  "kind": "java",
+  "entry": "examples/parcel-lab/java/classes",
+  "mainClass": "ConveyorMonitor",
+  "windowTitle": "Conveyor Monitor",
+  "javaRenderer": "java2d",
+  "scopedJavaGpuPreference": true,
+  "capabilities": [
+    "timed"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "shared": {
+    "name": "Shared benchmark",
+    "shortName": "Shared",
+    "translations": {
+      "tr": { "name": "Ortak benchmark", "shortName": "Ortak" }
+    }
+  }
+}

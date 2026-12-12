@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'unsafe-inline'; img-src file:; base-uri 'none'; form-action 'none'">
+  <title>Local results · Benchmark Studio</title>
+  <link rel="icon" href="benchmark-studio.ico" type="image/x-icon">
+  <style>@@LOCAL_STYLE@@</style>
+</head>
+<body>
+  <a class="skip" href="#content" data-label="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="container topbar">
+      <div class="brand"><img class="brand-mark" src="benchmark-studio.ico" alt="" width="32" height="32">Benchmark Studio</div>
+      <div class="top-actions">
+        <span class="offline" data-label="offline">Offline</span>
+        <div class="language"><label class="sr" for="language" data-label="language">Language</label>
+          <select id="language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="content" class="container" tabindex="-1">
+    <div class="heading">
+      <div>
+        <h1 data-label="title">Local results</h1>
+        <p data-label="subtitle">Explore benchmark runs saved on this device.</p>
+      </div>
+      <p id="inventory-count" class="inventory-count"></p>
+    </div>
+    <p id="skipped" class="notice" role="status" hidden></p>
+    <section id="empty" class="panel empty" hidden>
+      <h2 data-label="emptyTitle">No local results</h2>
+      <p data-label="emptyHelp">Run a benchmark in Benchmark Studio to save a result on this device.</p>
+    </section>
+    <div id="results" hidden>
+      <section id="run" class="run" aria-labelledby="run-heading">
+        <div class="run-header">
+          <div>
+            <p id="run-label" class="eyebrow"></p>
+            <h2 id="run-heading" tabindex="-1"></h2>
+            <p id="run-description" class="run-description"></p>
+          </div>
+          <button id="latest" data-label="latest" type="button" hidden>Show latest</button>
+        </div>
+        <div id="metrics" class="metrics"></div>
+        <section id="fps-diagnostic" class="fps-diagnostic panel" aria-labelledby="fps-diagnostic-title" hidden>
+          <h3 id="fps-diagnostic-title"></h3>
+          <div id="fps-diagnostic-content"></div>
+        </section>
+        <div id="measurement-timeline" class="panel"></div>
+        <section id="resource-load" class="resource-load panel" aria-labelledby="resource-load-heading">
+          <div class="panel-head"><h3 id="resource-load-heading" data-label="resourceLoad">Resource load during measurement</h3></div>
+          <div id="resource-load-content"></div>
+        </section>
+        <section id="frame-timing" class="panel" aria-labelledby="frame-timing-heading" hidden>
+          <div class="panel-head"><h3 id="frame-timing-heading" data-label="frameTiming">Frame intervals</h3></div>
+          <p id="interval-source"></p>
+          <dl id="intervals" class="facts"></dl>
+        </section>
+        <div class="details">
+          <section class="panel" aria-labelledby="device-heading">
+            <div class="panel-head"><h3 id="device-heading" data-label="device">System &amp; run</h3></div>
+            <dl id="device" class="facts"></dl>
+          </section>
+          <section class="panel capture" aria-labelledby="capture-heading">
+            <div class="panel-head"><h3 id="capture-heading" data-label="capture">Window capture</h3></div>
+            <div id="capture"></div>
+          </section>
+        </div>
+      </section>
+      <section id="history" class="panel history" aria-labelledby="history-heading">
+        <div class="panel-head history-head">
+          <div>
+            <h2 id="history-heading" data-label="history">Run history</h2>
+            <p id="chart-description" aria-live="polite"></p>
+          </div>
+          <label class="filter"><span data-label="metric">Metric</span><select id="metric"></select></label>
+        </div>
+        <form id="filters" class="filters">
+          <label class="filter"><span data-label="benchmarkScope">Benchmark scope</span><select id="benchmarkScope"></select></label>
+          <label class="filter"><span data-label="computer">Computer</span><select id="computer"></select></label>
+          <label class="filter"><span data-label="target">Target</span><select id="target"></select></label>
+          <label class="filter"><span data-label="scenario">Scenario</span><select id="scenario"></select></label>
+          <label class="filter"><span data-label="gpuModel">GPU model</span><select id="gpu"></select></label>
+          <label class="filter"><span data-label="sort">Sort measurements</span><select id="sort"></select></label>
+          <button type="reset" data-label="reset">Clear filters</button>
+        </form>
+        <div id="cpu-axis" class="chart-axis" aria-hidden="true" hidden><div class="cpu-ticks"></div></div>
+        <ul id="chart" class="chart"></ul>
+        <p id="no-matches" class="no-matches" data-label="noMatches" hidden>No runs match these filters.</p>
+        <nav id="pagination" class="pagination" hidden aria-label="Run pages">
+          <button id="previous" type="button" data-label="previous">Previous</button>
+          <span id="page" aria-live="polite"></span>
+          <button id="next" type="button" data-label="next">Next</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <dialog id="full-capture" aria-labelledby="dialog-heading">
+    <div class="panel-head">
+      <h2 id="dialog-heading" data-label="capture">Window capture</h2>
+      <form method="dialog"><button type="submit" data-label="close" autofocus>Close</button></form>
+    </div>
+    <img id="large-image" alt="">
+  </dialog>
+  <script type="application/json" id="result-data">@@RESULT_DATA@@</script>
+  <script type="module">@@LOCAL_SCRIPT@@</script>
+</body>
+</html>

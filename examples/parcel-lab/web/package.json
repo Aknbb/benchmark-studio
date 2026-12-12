@@ -1,0 +1,7 @@
+{
+  "name": "parcel-lab-sorter",
+  "private": true,
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

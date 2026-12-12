@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "parcel-lab-routing",
+  "applicationId": "conveyor-monitor",
+  "version": "1.0.0",
+  "name": "Parcel routing overlay",
+  "workload": "timed",
+  "dataVersion": "parcel-lab-v1",
+  "warmupMs": 5000,
+  "durationMs": 12000,
+  "captureMs": 6000,
+  "description": "Follow parcels through the sorting lanes with the Java 2D routing overlay and its animated traces.",
+  "details": {
+    "Parcels": "2300",
+    "Conveyor lanes": "12",
+    "Drawing area": "960 × 600 pixels"
+  },
+  "translations": {
+    "tr": {
+      "name": "Paket yönlendirme katmanı",
+      "description": "Hareketli izleri gösteren Java 2D yönlendirme katmanıyla paketlerin ayrıştırma şeritlerindeki akışını izleyin.",
+      "details": {
+        "Paket": "2300",
+        "Konveyör şeridi": "12",
+        "Çizim alanı": "960 × 600 piksel"
+      }
+    }
+  },
+  "targetFiles": {
+    "conveyor-monitor": "examples/parcel-lab/scenes/java-routing.json"
+  },
+  "expectedImagesByTarget": {
+    "conveyor-monitor": "examples/parcel-lab/reference/parcel-lab-routing-conveyor-monitor.png"
+  },
+  "referenceTargetId": "conveyor-monitor"
+}

@@ -1,0 +1,124 @@
+.summary-activity {
+    --activity-cyan: #76d8e6;
+    min-width: 0;
+    padding: 17px 18px 15px;
+}
+.summary-activity-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px 12px;
+}
+.summary-activity-window {
+    width: auto;
+    min-height: 32px;
+    padding-block: 4px;
+    font-size: .82rem;
+}
+.summary-activity-range {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 9px;
+    margin-top: 5px;
+}
+.summary-activity-total {
+    color: var(--activity-cyan);
+    font-size: 1.35rem;
+    font-weight: 660;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+}
+.summary-activity-period {
+    color: var(--muted);
+    font-size: .78rem;
+}
+.summary-activity-anchor { margin-top: 2px; color: var(--muted); font-size: .75rem; }
+.summary-activity-empty { margin-top: 12px; color: var(--muted); font-size: .83rem; }
+.summary-activity-plot {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / max-content minmax(0, 1fr);
+    gap: 8px 9px;
+    height: 147px;
+    margin-top: 16px;
+}
+.summary-activity-dates {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    color: var(--muted);
+    font-size: .72rem;
+}
+.summary-activity-dates span:nth-child(2) { text-align: center; }
+.summary-activity-dates span:last-child { text-align: end; }
+.summary-activity-ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-block: -.55em;
+    color: var(--muted);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    text-align: right;
+}
+.summary-activity-plot svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.summary-activity-gridline {
+    stroke: var(--line);
+    vector-effect: non-scaling-stroke;
+}
+.summary-activity-gridline.is-baseline { stroke: color-mix(in srgb, var(--line), var(--muted) 38%); }
+.summary-activity-hit { fill: transparent; }
+.summary-activity-day:hover .summary-activity-hit { fill: color-mix(in srgb, transparent, var(--activity-cyan) 12%); }
+.summary-activity-bar { fill: #4c9caa; }
+.summary-activity-bar.is-latest, .summary-activity-day:hover .summary-activity-bar { fill: var(--activity-cyan); }
+.summary-activity-details { margin-top: 9px; border-top: 1px solid var(--line); }
+.summary-activity-details > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    min-height: 31px;
+    color: var(--text);
+    font-size: .78rem;
+    font-weight: 580;
+    list-style: none;
+}
+.summary-activity-details > summary::-webkit-details-marker { display: none; }
+.summary-activity-details > summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+.summary-activity-details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.summary-activity-details > summary:hover { color: var(--activity-cyan); }
+.summary-activity-scroll {
+    max-height: 17rem;
+    margin-top: 3px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    scrollbar-color: #687776 var(--side);
+}
+.summary-activity-scroll thead th { position: sticky; top: 0; border-block-start: 0; }
+.summary-activity-scroll tbody th { color: var(--text); background: transparent; font-weight: 500; }
+.summary-activity-scroll :is(th, td) { padding: 6px 10px; font-size: .81rem; }
+.summary-activity-scroll tr > :last-child { text-align: end; font-variant-numeric: tabular-nums; }
+
+@media (forced-colors: active) {
+    .summary-activity-plot svg { forced-color-adjust: none; }
+    .summary-activity-gridline, .summary-activity-gridline.is-baseline { stroke: GrayText; }
+    .summary-activity-bar { fill: CanvasText; }
+    .summary-activity-bar.is-latest, .summary-activity-day:hover .summary-activity-bar { fill: Highlight; }
+    .summary-activity-day:hover .summary-activity-hit { fill: transparent; }
+}

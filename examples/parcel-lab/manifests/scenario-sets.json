@@ -1,0 +1,9 @@
+{
+  "normal": [
+    "parcel-lab-light",
+    "parcel-lab-sorting"
+  ],
+  "stress": [
+    "parcel-lab-stress"
+  ]
+}

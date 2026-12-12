@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "Parcel routing overlay",
+  "parcelCount": 2300,
+  "lanes": 12,
+  "speed": 0.13,
+  "seed": 17,
+  "detail": "standard",
+  "view": "routing"
+}

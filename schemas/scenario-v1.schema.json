@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark Studio scenario v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+    },
+    "applicationId": { "$ref": "#/properties/id" },
+    "version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workload": {
+      "enum": [
+        "icons",
+        "panzoom",
+        "timed"
+      ]
+    },
+    "dataVersion": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+    },
+    "warmupMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120000
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 600000
+    },
+    "viewport": {
+      "description": "Requested benchmark drawing area for web targets in physical pixels. Omit this field to retain the web target's legacy sizing behavior.",
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 8192 }
+      }
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "details": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      }
+    },
+    "translations": {
+      "type": "object",
+      "properties": {
+        "tr": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 3000
+            },
+            "details": {
+              "type": "object",
+              "maxProperties": 64,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "expectedImage": {
+      "description": "Default reference screenshot PNG. If omitted, the conventional scenario PNG or a declared target reference supplies the default.",
+      "type": "string",
+      "pattern": "^examples/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.png$"
+    },
+    "expectedImagesByTarget": {
+      "description": "Package-relative reference screenshot PNGs keyed by compatible target ID.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": { "$ref": "#/properties/id" },
+      "additionalProperties": { "$ref": "#/properties/expectedImage" }
+    },
+    "referenceTargetId": {
+      "description": "Target whose entry in expectedImagesByTarget is shown as the default scenario reference.",
+      "$ref": "#/properties/id"
+    },
+    "previewAssets": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": ["path", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 240,
+            "pattern": "^examples/(?:(?![^/]*\\./)[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}/)*[A-Za-z0-9_-][A-Za-z0-9._-]{0,59}\\.png$"
+          },
+          "label": { "$ref": "#/$defs/previewLabel" },
+          "description": { "$ref": "#/$defs/previewDescription" },
+          "detailKey": { "$ref": "#/$defs/previewLabel" },
+          "translations": {
+            "type": "object",
+            "required": ["tr"],
+            "additionalProperties": false,
+            "properties": {
+              "tr": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": { "$ref": "#/$defs/previewLabel" },
+                  "description": { "$ref": "#/$defs/previewDescription" },
+                  "detailKey": { "$ref": "#/$defs/previewLabel" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "targetFiles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^examples/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.json$"
+      }
+    },
+    "captureMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "quickTimingByTarget": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": { "$ref": "#/properties/id" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["warmupMs", "durationMs", "captureMs"],
+        "additionalProperties": false,
+        "properties": {
+          "warmupMs": { "$ref": "#/properties/warmupMs" },
+          "durationMs": { "$ref": "#/properties/durationMs" },
+          "captureMs": { "$ref": "#/properties/captureMs" }
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "name",
+    "workload",
+    "dataVersion",
+    "warmupMs",
+    "durationMs"
+  ],
+  "additionalProperties": false,
+  "if": { "required": ["applicationId"] },
+  "then": {
+    "required": ["targetFiles"],
+    "properties": { "targetFiles": { "maxProperties": 1 } }
+  },
+  "$defs": {
+    "previewLabel": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f])[\\s\\S]*\\S[\\s\\S]*$"
+    },
+    "previewDescription": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^(?![\\s\\S]*[\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f])[\\s\\S]*\\S[\\s\\S]*$"
+    }
+  }
+}

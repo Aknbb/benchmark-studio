@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "parcel-sorter",
+  "version": "1.1.0",
+  "name": "Parcel Sorter (Three.js)",
+  "kind": "web",
+  "entry": "examples/parcel-lab/web/index.html",
+  "capabilities": [
+    "timed"
+  ]
+}

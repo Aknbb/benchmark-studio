@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "parcel-lab-sorting",
+  "version": "1.1.0",
+  "name": "Conveyor sorting",
+  "workload": "timed",
+  "dataVersion": "parcel-lab-v1",
+  "warmupMs": 5000,
+  "durationMs": 12000,
+  "captureMs": 6000,
+  "description": "Follow parcels moving along conveyor belts. Both applications use the same parcel count, lane count, speed and starting positions, rendered with their own graphics engines.",
+  "details": {
+    "Parcels": "1900",
+    "Conveyor lanes": "12",
+    "Drawing area": "960 × 600 pixels"
+  },
+  "translations": {
+    "tr": {
+      "name": "Konveyör ayrıştırma",
+      "description": "Konveyörlerde ilerleyen paketleri izleyin. İki uygulama aynı paket ve şerit sayısını, hızı ve başlangıç konumlarını kendi grafik motorlarıyla işler.",
+      "details": {
+        "Paket": "1900",
+        "Konveyör şeridi": "12",
+        "Çizim alanı": "960 × 600 piksel"
+      }
+    }
+  },
+  "targetFiles": {
+    "parcel-sorter": "examples/parcel-lab/scenes/shared-sorting.json",
+    "conveyor-monitor": "examples/parcel-lab/scenes/shared-sorting.json"
+  },
+  "expectedImagesByTarget": {
+    "parcel-sorter": "examples/parcel-lab/reference/parcel-lab-sorting-parcel-sorter.png",
+    "conveyor-monitor": "examples/parcel-lab/reference/parcel-lab-sorting-conveyor-monitor.png"
+  },
+  "referenceTargetId": "parcel-sorter"
+}

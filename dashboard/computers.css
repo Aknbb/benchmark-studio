@@ -1,0 +1,62 @@
+.computer-policy { margin-bottom: 13px; }
+.computers-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.computer-card-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 1.2fr) auto;
+    align-items: center;
+    gap: 15px 20px;
+    padding: 16px 18px;
+}
+.computer-card-head h2, .computer-card dd, .computer-card summary { overflow-wrap: anywhere; }
+.computer-card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.computer-card dt { color: var(--muted); font-size: .82rem; }
+.computer-activity, .computer-source, .computer-spec-grid { margin: 0; }
+.computer-activity {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px clamp(13px, 3vw, 35px);
+    font-size: .9rem;
+}
+.computer-card-head .btn { justify-self: start; }
+.computer-details { border-top: 1px solid var(--line); }
+.computer-details > summary {
+    padding: 9px 18px;
+    color: var(--accent);
+    font-size: .88rem;
+    font-weight: 570;
+}
+.computer-details:not([open]) > summary { border-radius: 0 0 11px 11px; }
+.computer-details > summary:hover { background: var(--raised); }
+.computer-details > summary:focus-visible { outline-offset: -3px; }
+.computer-specifications { display: grid; gap: 9px; padding: 4px 18px 16px; }
+.computer-source > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.computer-source dd { font-size: .88rem; }
+.computer-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--line);
+}
+.computer-spec-grid > div { min-width: 0; padding: 9px 11px; background: var(--side); }
+.computer-parts { margin: 0; padding-inline-start: 1.1em; }
+.computer-memory .hint { margin-top: 4px; }
+.computer-error { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+@media (max-width: 985px) {
+    .computer-card-head {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 13px;
+    }
+    .computer-activity { grid-row: 2; grid-column: 1 / -1; }
+    .computer-spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 460px) {
+    .computer-card-head { grid-template-columns: minmax(0, 1fr); }
+    .computer-activity { grid-row: auto; }
+    .computer-card-head .btn { margin-top: 3px; }
+    .computer-spec-grid { grid-template-columns: minmax(0, 1fr); }
+}

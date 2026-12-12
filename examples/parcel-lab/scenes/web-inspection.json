@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "Moving inspection lights",
+  "parcelCount": 1500,
+  "lanes": 10,
+  "speed": 0.13,
+  "seed": 23,
+  "detail": "standard",
+  "view": "inspection"
+}

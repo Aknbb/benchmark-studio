@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "parcel-lab-inspection",
+  "applicationId": "parcel-sorter",
+  "version": "1.0.0",
+  "name": "Moving inspection lights",
+  "workload": "timed",
+  "dataVersion": "parcel-lab-v1",
+  "warmupMs": 5000,
+  "durationMs": 12000,
+  "captureMs": 6000,
+  "description": "Follow a moving inspection light across the conveyors. This demanding Three.js scene renders higher-resolution lighting and shadows before resolving to the same drawing area.",
+  "details": {
+    "Parcels": "1500",
+    "Conveyor lanes": "10",
+    "Drawing area": "960 × 600 pixels",
+    "Lighting": "Moving spotlight and five dynamic shadow maps"
+  },
+  "translations": {
+    "tr": {
+      "name": "Hareketli kontrol ışıkları",
+      "description": "Konveyörlerin üzerindeki hareketli kontrol ışığını izleyin. Bu yoğun Three.js sahnesi, ışığı ve gölgeleri daha yüksek çözünürlükte hesaplayıp aynı çizim alanına indirger.",
+      "details": {
+        "Paket": "1500",
+        "Konveyör şeridi": "10",
+        "Çizim alanı": "960 × 600 piksel",
+        "Aydınlatma": "Hareketli spot ve beş dinamik gölge haritası"
+      }
+    }
+  },
+  "targetFiles": {
+    "parcel-sorter": "examples/parcel-lab/scenes/web-inspection.json"
+  },
+  "expectedImagesByTarget": {
+    "parcel-sorter": "examples/parcel-lab/reference/parcel-lab-inspection-parcel-sorter.png"
+  },
+  "referenceTargetId": "parcel-sorter"
+}

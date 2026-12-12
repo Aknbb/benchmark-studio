@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "Parcel handling · billboards",
+  "parcelCount": 180,
+  "lanes": 6,
+  "speed": 0.075,
+  "seed": 42,
+  "detail": "light",
+  "view": "handling"
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Benchmark Studio · Summary</title>
+  <link rel="icon" href="./benchmark-studio.ico">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./computers.css">
+  <link rel="stylesheet" href="./summary.css">
+  <link rel="stylesheet" href="./summary-activity.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n>Skip to content</a>
+  <aside id="sidebar">
+    <a class="brand" href="#summary" aria-label="Benchmark Studio">
+      <img src="./benchmark-studio.ico" alt="" width="36" height="36"><strong>Benchmark<br>Studio</strong>
+    </a>
+    <button class="btn quiet" id="menu-toggle" aria-controls="workspace-nav" aria-expanded="false"><span aria-hidden="true">☰</span><span data-i18n>Menu</span></button>
+    <nav id="workspace-nav" aria-label="Workspace" data-i18n-label="Workspace">
+      <a href="#summary" data-view="summary"><i data-icon="summary"></i><span data-i18n>Summary</span></a>
+      <a href="#measurements" data-view="measurements"><i data-icon="measurements"></i><span data-i18n>Measurements</span></a>
+      <a href="#computers" data-view="computers"><i data-icon="computers"></i><span data-i18n>Computers</span></a>
+      <a href="#targets" data-view="targets"><i data-icon="targets"></i><span data-i18n>Target applications</span></a>
+      <a href="#scenarios" data-view="scenarios"><i data-icon="scenarios"></i><span data-i18n>Scenarios</span></a>
+      <a href="#downloads" data-view="downloads"><i data-icon="download"></i><span><span data-i18n>Downloads</span><small id="release-meta" aria-hidden="true"></small></span></a>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <header class="top">
+      <h1 id="title">Summary</h1>
+      <div class="header-actions">
+        <span class="connection" id="connection" role="status">Connecting</span>
+        <div id="language-control">
+          <button id="language" class="btn quiet" type="button" aria-expanded="false" aria-controls="languages" aria-label="Language" data-i18n-label="Language"><i data-icon="language"></i><span id="language-code" aria-hidden="true">EN</span></button>
+          <div id="languages" class="language-popover" hidden><button type="button" data-language="en" lang="en">English</button><button type="button" data-language="tr" lang="tr">Türkçe</button></div>
+        </div>
+        <button id="account" class="btn quiet" type="button" disabled><i data-icon="user"></i><span>Sign in</span></button>
+      </div>
+      <div class="benchmark-area">
+        <span id="benchmark-area-label" data-i18n>Benchmark area</span>
+        <div class="benchmark-area-segments" role="radiogroup" aria-labelledby="benchmark-area-label"></div>
+        <select id="benchmark-area" aria-labelledby="benchmark-area-label" disabled></select>
+        <a id="shared-target-measurements" class="link-button" data-dashboard-route hidden></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" aria-labelledby="title">
+      <div id="view" aria-busy="true"><p class="placeholder">Loading measurements…</p></div>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button id="close-dialog" class="icon-btn" type="button" aria-label="Close dialog" data-i18n-label="Close dialog"><i data-icon="close"></i></button>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <template id="inventory-template">
+    <section id="current-period" class="current-period" aria-labelledby="current-period-label">
+      <h2 id="current-period-label" data-i18n>Current benchmark period</h2>
+    </section>
+    <form id="filters" aria-label="Run filters" data-i18n-label="Run filters">
+      <label><span data-i18n>Computer</span><select id="computer-filter"></select></label>
+      <label><span data-i18n>Target</span><select id="target-filter"></select></label>
+      <label><span data-i18n>Target version</span><select id="target-version-filter"></select></label>
+      <label><span data-i18n>Scenario</span><select id="scenario-filter"></select></label>
+      <label><span data-i18n>Scenario version</span><select id="version-filter"></select></label>
+      <label><span data-i18n>Benchmark period</span><select id="sprint-filter"></select></label>
+      <div class="filter-actions">
+        <button type="button" id="more-filters" class="btn" aria-expanded="false" aria-controls="extra-filters">
+          <span data-i18n>More filters</span><span id="extra-count" hidden></span>
+        </button>
+        <button type="reset" class="btn quiet" data-i18n>Clear filters</button>
+      </div>
+      <div id="extra-filters" hidden>
+        <label><span data-i18n>Recorded</span><select id="date-filter"></select></label>
+        <label><span data-i18n>Screen resolution</span><select id="screen-filter"></select></label>
+        <label><span data-i18n>Render area</span><select id="render-filter"></select></label>
+        <label><span data-i18n>Timing profile</span><select id="profile-filter"></select></label>
+        <label><span data-i18n>FPS method</span><select id="method-filter"></select></label>
+        <label><span data-i18n>Observed GPU</span><select id="gpu-filter"></select></label>
+        <label><span data-i18n>Run status</span><select id="status-filter"></select></label>
+      </div>
+      <div id="active-filters" hidden></div>
+      <div id="extra-summary" class="hint" hidden></div>
+    </form>
+    <div id="selected-scenario" class="scenario-summary" hidden></div>
+    <section id="overview-chart" class="card chart-card" aria-labelledby="chart-heading"></section>
+    <section class="card" aria-labelledby="table-heading">
+      <div class="card-head measurement-table-head">
+        <div><h2 id="table-heading" data-i18n>Recorded runs</h2><p id="table-caption" aria-live="polite"></p></div>
+        <div class="compare-tools">
+          <button type="button" id="compare-runs" class="btn quiet" data-i18n>Compare runs</button>
+          <button type="button" id="cancel-compare" class="link-button" hidden data-i18n>Cancel</button>
+        </div>
+        <button type="button" id="show-gallery" class="btn quiet" aria-controls="gallery" hidden data-i18n>View published screenshots</button>
+      </div>
+      <p class="scroll-hint hint" data-i18n>Scroll horizontally to see all columns.</p>
+      <div class="scroll" role="region" aria-labelledby="table-heading" tabindex="0">
+        <p class="hint" id="comparison-count" role="status" hidden></p>
+        <table class="inventory-table">
+          <thead><tr>
+            <th id="compare-heading" scope="col" hidden data-i18n>Select</th>
+            <th scope="col" data-i18n>Computer / recorded</th><th scope="col" data-i18n>Target / scenario</th><th scope="col" data-i18n>Benchmark period</th>
+            <th scope="col" data-i18n>Avg. CPU (%)</th><th scope="col" data-i18n>Avg. RAM (MiB)</th>
+            <th scope="col" data-i18n>FPS</th>
+            <th scope="col" data-i18n>Screen / client (px)</th><th scope="col" data-i18n>Screenshot</th>
+            <th scope="col"><span class="sr" data-i18n>Details</span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="run-pagination" class="pagination" hidden>
+        <button type="button" id="previous-page" class="btn quiet" aria-label="Previous run page" data-i18n-label="Previous run page" data-i18n>Previous</button>
+        <span id="page-label" aria-live="polite"></span>
+        <button type="button" id="next-page" class="btn quiet" aria-label="Next run page" data-i18n-label="Next run page" data-i18n>Next</button>
+      </div>
+    </section>
+    <section id="gallery" class="card" hidden aria-labelledby="gallery-heading">
+      <div class="card-head"><div>
+        <h2 id="gallery-heading" tabindex="-1" data-i18n>Published screenshots</h2>
+        <p data-i18n>Latest published screenshot per scenario version and target.</p>
+      </div></div>
+      <div id="gallery-items"></div>
+    </section>
+  </template>
+</body>
+</html>

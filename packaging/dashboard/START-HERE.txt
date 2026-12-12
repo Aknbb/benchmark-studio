@@ -1,0 +1,53 @@
+Benchmark Studio Dashboard 0.8.9 | Windows 10 and 11 x64
+========================================================
+
+Extract the whole ZIP to a short, writable folder such as C:\BenchDashboard.
+Keep the app folder beside both launchers. Python and the required libraries
+are included. No separate installation or internet connection is required.
+
+Try the demo
+------------
+Double-click "Try Dashboard Demo.cmd" to open http://127.0.0.1:8766/demo/
+in your default browser. No sign-in is needed. In Summary, compare two apps
+on DEMO-PC-A and DEMO-PC-B. In Measurements, open a run to inspect its
+screenshot and timing. All four readings are simulated. This mode uses a
+temporary database, separate from your results. Do not upload real data here.
+
+Use your own results
+--------------------
+1. Double-click "Start Dashboard.cmd". The first time, choose a password
+   for admin (12-128 characters). Type it twice. Nothing shows as you type.
+2. Sign in at http://127.0.0.1:8765/ as admin. Choose Upload results and
+   select a completed .benchmark-suite.zip from the Windows client.
+3. Repeat step 1 to reopen the dashboard later. It keeps your account and
+   measurements in data\dashboard.sqlite3 beside these launchers.
+
+Keep the console open while using the dashboard. Press Ctrl+C in that
+window to stop the server. Closing the browser tab alone leaves it running.
+If the browser does not open, copy the printed address into your browser.
+If a port is busy, check for an existing console before starting another.
+
+This package listens only on the current PC. Other users on this PC may
+see published results, including computer names. Browser uploads publish
+measurements immediately. Screenshots have a separate visibility setting.
+Keep the data folder private. Back up your database before replacing files.
+To move to a fresh folder, stop both servers before copying the data folder.
+
+The desktop benchmark client is a separate download. To open this local
+dashboard from the client, put http://127.0.0.1:8765/ on a single line in
+panel.url beside benchmark-studio.exe.
+
+To publish a complete desktop bundle, finish desktop setup first. From the
+dashboard folder, run this in PowerShell to see the required arguments.
+.\app\runtime\python.exe -I -B .\app\package_client.py --help
+https://github.com/Aknbb/benchmark-studio#publish-a-desktop-bundle
+
+For source setup and network deployment, see the server guide.
+https://github.com/Aknbb/benchmark-studio/tree/v0.8.9/server
+Illustrated guide and downloads
+https://github.com/Aknbb/benchmark-studio#dashboard
+
+The embedded Python distribution includes its license in app\runtime.
+Library licenses are in app\runtime\Lib under the corresponding .dist-info
+directories and reportlab\fonts. Dependency versions and SHA-256 values
+are listed in app\requirements-win64.lock.

@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark Studio target v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "web",
+        "java",
+        "native"
+      ]
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^examples/[a-zA-Z0-9_./-]+$"
+    },
+    "mainClass": {
+      "type": "string"
+    },
+    "javaRenderer": {
+      "enum": ["java2d", "sdl_opengl", "jogl_opengl"],
+      "description": "The Java target reports the renderer of its measured Java2D paint surface, SDL OpenGL context or JOGL drawable."
+    },
+    "nativeRenderer": {
+      "const": "d3d11",
+      "description": "The native target reports the physical DXGI adapter of its measured Direct3D 11 device."
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "icons",
+          "panzoom",
+          "timed"
+        ]
+      }
+    },
+    "windowTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "\\S"
+    },
+    "readiness": {
+      "enum": [
+        "protocol",
+        "window"
+      ]
+    },
+    "readyTimeoutMs": { "type": "integer", "minimum": 1000, "maximum": 600000 },
+    "scopedJavaGpuPreference": { "type": "boolean", "description": "Apply the requested GPU preference to this run's packaged JVM." },
+    "framebufferCapture": {
+      "type": "object",
+      "description": "Optional Java framebuffer capture via request, ready, PNG and error files in the run directory.",
+      "properties": {
+        "javaProperty": { "$ref": "#/properties/id" },
+        "filePrefix": { "$ref": "#/properties/id" },
+        "source": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "\\S" }
+      },
+      "required": ["javaProperty", "filePrefix", "source"],
+      "additionalProperties": false
+    },
+    "hudOcr": {
+      "type": "object",
+      "description": "Literal HUD label and search rectangle as fractions of the target client area. The rectangle must fit within that area.",
+      "properties": {
+        "label": {"type":"string","minLength":1,"maxLength":64,"pattern":"\\S"},
+        "fractionDigits": {"type":"integer","minimum":0,"maximum":2},
+        "x": {"type":"number","minimum":0,"exclusiveMaximum":1},
+        "y": {"type":"number","minimum":0,"exclusiveMaximum":1},
+        "width": {"type":"number","exclusiveMinimum":0,"maximum":1},
+        "height": {"type":"number","exclusiveMinimum":0,"maximum":1}
+      },
+      "required": ["label","x","y","width","height"],
+      "additionalProperties": false
+    },
+    "frameReportSource": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "description": "Source of completed frames reported using the local v1 frame protocol."
+    },
+    "drawReportSource": {
+      "enum": ["canvas2d_draw_complete", "swing_paint_complete"]
+    },
+    "arguments": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "string",
+        "maxLength": 4096
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "name",
+    "kind",
+    "entry",
+    "capabilities"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"required": ["scopedJavaGpuPreference"]},
+      "then": {"properties": {"kind": {"const": "java"}}}
+    },
+    {
+      "if": {"required": ["framebufferCapture"]},
+      "then": {"properties": {"kind": {"const": "java"}}}
+    },
+    {
+      "if": {"required": ["frameReportSource"], "anyOf": [
+        {"properties": {"kind": {"const": "native"}}},
+        {"required": ["readiness"], "properties": {"kind": {"const": "java"}, "readiness": {"const": "window"}}}
+      ]},
+      "then": {"required": ["arguments"], "properties": {"arguments": {"contains": {"const": "{sessionUrl}"}}}}
+    },
+    {
+      "if": {"required": ["javaRenderer"]},
+      "then": {"properties": {"kind": {"const": "java"}, "readiness": {"const": "protocol"}}}
+    },
+    {
+      "if": {"required": ["nativeRenderer"]},
+      "then": {"properties": {"kind": {"const": "native"}}}
+    },
+    {
+      "if": { "required": ["drawReportSource"] },
+      "then": {
+        "properties": { "readiness": { "const": "protocol" } },
+        "oneOf": [
+          { "properties": { "kind": { "const": "web" }, "drawReportSource": { "const": "canvas2d_draw_complete" } } },
+          { "properties": { "kind": { "const": "java" }, "drawReportSource": { "const": "swing_paint_complete" } } }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "java"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "mainClass"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "mainClass"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "native"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "windowTitle"
+        ],
+        "properties": {
+          "readiness": {
+            "const": "window"
+          },
+          "entry": {
+            "pattern": "\\.[eE][xX][eE]$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "kind": {
+                "const": "native"
+              }
+            }
+          },
+          {
+            "required": [
+              "readiness"
+            ],
+            "properties": {
+              "readiness": {
+                "const": "window"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "capabilities": {
+            "items": {
+              "const": "timed"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

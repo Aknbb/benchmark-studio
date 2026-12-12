@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Benchmark Studio",
+  "identifier": "studio.benchmark.desktop",
+  "version": "0.8.9",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "windows": [{ "label": "main", "title": "Benchmark Studio", "width": 1160, "height": 840, "preventOverflow": true, "minWidth": 720, "minHeight": 490, "center": true, "backgroundColor": "#10151D", "dragDropEnabled": false }],
+    "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'" }
+  },
+  "bundle": { "active": false, "icon": ["../../dashboard/benchmark-studio.ico"] }
+}

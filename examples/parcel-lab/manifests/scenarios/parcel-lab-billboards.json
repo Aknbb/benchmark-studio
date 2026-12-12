@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "parcel-lab-billboards",
+  "version": "1.1.0",
+  "name": "Parcel handling · billboards",
+  "workload": "timed",
+  "dataVersion": "parcel-lab-handling-v1",
+  "warmupMs": 5000,
+  "durationMs": 12000,
+  "captureMs": 6000,
+  "description": "Follow 30 marked parcels on six conveyors. The icons below travel with the parcels and stay upright in both views.",
+  "details": {
+    "Parcels": "180",
+    "Marked parcels": "30 · 5 per lane",
+    "Drawing area": "960 × 600 pixels"
+  },
+  "translations": {
+    "tr": {
+      "name": "Paket taşıma · billboardlar",
+      "description": "Altı konveyör hattındaki 30 işaretli paketi izleyin. Aşağıdaki simgeler her iki görünümde de paketlerle birlikte hareket eder ve dik kalır.",
+      "details": {
+        "Paket": "180",
+        "İşaretli paket": "30 · her hatta 5",
+        "Çizim alanı": "960 × 600 piksel"
+      }
+    }
+  },
+  "previewAssets": [
+    {
+      "path": "examples/parcel-lab/markers/fragile.png",
+      "label": "Fragile",
+      "description": "Protect the contents from impacts.",
+      "translations": { "tr": { "label": "Kırılabilir", "description": "İçeriği darbelere karşı koruyun." } }
+    },
+    {
+      "path": "examples/parcel-lab/markers/dry.png",
+      "label": "Keep dry",
+      "description": "Keep the parcel out of the rain.",
+      "translations": { "tr": { "label": "Kuru tutun", "description": "Paketi yağmurdan koruyun." } }
+    },
+    {
+      "path": "examples/parcel-lab/markers/cold.png",
+      "label": "Cold chain",
+      "description": "Route to refrigerated storage.",
+      "translations": { "tr": { "label": "Soğuk zincir", "description": "Soğuk hava deposuna yönlendirin." } }
+    },
+    {
+      "path": "examples/parcel-lab/markers/upright.png",
+      "label": "This way up",
+      "description": "Keep the arrows pointing up.",
+      "translations": { "tr": { "label": "Bu yüz yukarı", "description": "Paketi oklar yukarı bakacak şekilde taşıyın." } }
+    },
+    {
+      "path": "examples/parcel-lab/markers/express.png",
+      "label": "Express",
+      "description": "Send to priority dispatch.",
+      "translations": { "tr": { "label": "Hızlı teslimat", "description": "Öncelikli sevkiyata yönlendirin." } }
+    },
+    {
+      "path": "examples/parcel-lab/markers/return.png",
+      "label": "Return",
+      "description": "Route to the returns desk.",
+      "translations": { "tr": { "label": "İade", "description": "İade birimine yönlendirin." } }
+    }
+  ],
+  "targetFiles": {
+    "parcel-sorter": "examples/parcel-lab/scenes/shared-billboards.json",
+    "conveyor-monitor": "examples/parcel-lab/scenes/shared-billboards.json"
+  },
+  "expectedImagesByTarget": {
+    "parcel-sorter": "examples/parcel-lab/reference/parcel-lab-billboards-parcel-sorter.png",
+    "conveyor-monitor": "examples/parcel-lab/reference/parcel-lab-billboards-conveyor-monitor.png"
+  },
+  "referenceTargetId": "parcel-sorter"
+}

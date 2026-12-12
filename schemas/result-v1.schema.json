@@ -1,0 +1,1495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark Studio local benchmark result v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "runId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "applicationId": { "$ref": "#/properties/target/properties/id" },
+    "benchmarkPeriod": {
+      "type": "object",
+      "properties": {
+        "sprintId": { "type": "string", "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$" },
+        "releaseId": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "bundleId": { "type": "string", "pattern": "^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "sourceSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      },
+      "required": ["sprintId", "releaseId", "bundleId", "sourceSha256"],
+      "additionalProperties": false
+    },
+    "benchmarkRetry": {
+      "type": "object",
+      "properties": {
+        "suiteId": { "type": "string", "format": "uuid" },
+        "slot": { "type": "integer", "minimum": 1, "maximum": 4096 }
+      },
+      "required": ["suiteId", "slot"],
+      "additionalProperties": false
+    },
+    "benchmarkSuite": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "index": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "count": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "completion": { "const": "suite-archive" }
+      },
+      "required": ["id", "index", "count"],
+      "additionalProperties": false
+    },
+    "runnerVersion": {
+      "type": "string"
+    },
+    "recordedUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "targetName": { "type": "string", "minLength": 1 },
+    "target": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+        },
+        "kind": {
+          "enum": [
+            "java",
+            "web",
+            "native"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind"
+      ],
+      "additionalProperties": true
+    },
+    "scenario": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "timingProfile": {
+          "type": "string",
+          "enum": ["quick", "standard", "custom", "comparison"]
+        },
+        "warmupMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "captureMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "comparison": {
+          "type": "object",
+          "properties": {
+            "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+            "repetition": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "repetitions": { "const": 3 }
+          },
+          "required": ["seed", "repetition", "repetitions"],
+          "additionalProperties": false
+        },
+        "requestedAdapter": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "luid": { "type": "string", "pattern": "^0x[0-9a-fA-F]{8}_0x[0-9a-fA-F]{8}$" },
+            "pnpId": { "type": "string", "minLength": 1, "maxLength": 256 }
+          },
+          "required": ["name", "luid", "pnpId"],
+          "additionalProperties": false
+        },
+        "requestedGpu": {
+          "enum": [
+            "default",
+            "integrated",
+            "discrete"
+          ]
+        }
+      },
+      "required": [
+        "warmupMs",
+        "durationMs",
+        "captureMs",
+        "requestedGpu"
+      ],
+      "additionalProperties": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$"
+        },
+        "sha256": {
+          "type": "object",
+          "properties": {
+            "positions.tsv": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "workload.cfg": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "targetEntry": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "targetArtifacts": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "scenarioFile": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "version",
+        "sha256"
+      ],
+      "additionalProperties": true
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "java",
+            "web",
+            "native"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "metrics": {
+      "type": "object",
+      "allOf": [
+        {
+          "if": { "required": ["fpsMethod"] },
+          "then": {
+            "properties": { "windowUpdates": false },
+            "if": { "properties": { "fpsMethod": { "const": "ocr" } } },
+            "then": {
+              "required": ["hudFps"],
+              "properties": { "applicationFrames": false, "frames": { "properties": {
+                "fps": { "type": "null" }, "p95Ms": { "type": "null" }, "count": { "type": "null" }, "frameTimes": false
+              } } }
+            },
+            "else": { "properties": { "hudFps": false } }
+          }
+        },
+        {
+          "if": { "required": ["fpsMethod"], "properties": { "fpsMethod": { "const": "custom" } } },
+          "then": {
+            "required": ["applicationFrames"],
+            "properties": {
+              "applicationFrames": { "$ref": "#/$defs/customFrames" },
+              "frames": { "properties": { "fps": { "type": "null" }, "p95Ms": { "type": "null" }, "count": { "type": "null" }, "frameTimes": false } }
+            }
+          },
+          "else": {
+            "properties": { "applicationFrames": { "$ref": "#/$defs/applicationFrames" } },
+            "if": { "required": ["fpsMethod"], "properties": { "fpsMethod": { "const": "presentmon" } } },
+            "then": { "properties": { "applicationFrames": false } }
+          }
+        }
+      ],
+      "properties": {
+        "fpsMethod": { "enum": ["ocr", "presentmon", "custom"] },
+        "targetLiveness": { "$ref": "#/$defs/targetLiveness" },
+        "frameTimeline": { "$ref": "#/$defs/frameTimeline" },
+        "observedFrameRate": {
+          "type": "object", "additionalProperties": false, "required": ["kind", "count", "windowMs", "fps"],
+          "properties": {
+            "kind": {"const": "lower_bound"},
+            "count": {"type": "integer", "minimum": 1, "maximum": 65536},
+            "windowMs": {"type": "integer", "minimum": 1000, "maximum": 600000},
+            "fps": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "resourceLoad": { "$ref": "#/$defs/resourceLoad" },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "cpu": {
+          "$ref": "#/$defs/cpu"
+        },
+        "ram": {
+          "$ref": "#/$defs/ram"
+        },
+        "display": {
+          "$ref": "#/$defs/display"
+        },
+        "capture": {
+          "$ref": "#/$defs/capture"
+        },
+        "gpu": {
+          "$ref": "#/$defs/gpu"
+        },
+        "frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "timing": {
+          "$ref": "#/$defs/timing"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sample"
+          }
+        },
+        "hudFps": { "$ref": "#/$defs/hudFps" },
+        "windowUpdates": {
+          "$ref": "#/$defs/windowUpdates"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "cpu",
+        "ram",
+        "display",
+        "capture",
+        "gpu",
+        "frames",
+        "environment",
+        "timing",
+        "samples"
+      ],
+      "additionalProperties": true
+    },
+    "workload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "icons"
+            },
+            "iconCount": {
+              "const": 10000
+            },
+            "intervalMs": {
+              "const": 1000
+            },
+            "planned": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missingIndices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "onTime": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "late": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "incomplete": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rounds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/round"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "iconCount",
+            "intervalMs",
+            "planned",
+            "missed",
+            "missingIndices",
+            "onTime",
+            "late",
+            "incomplete",
+            "rounds"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "panzoom"
+            },
+            "iconCount": {
+              "const": 10000
+            },
+            "positions": {
+              "const": "fixed"
+            },
+            "cameraClock": {
+              "const": "elapsed-monotonic-ms"
+            }
+          },
+          "required": [
+            "kind",
+            "iconCount",
+            "positions",
+            "cameraClock"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "timed"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "runId",
+    "runnerVersion",
+    "recordedUtc",
+    "target",
+    "scenario",
+    "settings",
+    "data",
+    "runtime",
+    "metrics",
+    "workload"
+  ],
+  "additionalProperties": true,
+  "dependentRequired": {
+    "applicationId": ["benchmarkSuite"],
+    "benchmarkRetry": ["benchmarkSuite"]
+  },
+  "$defs": {
+    "cpu": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Cumulative kernel + user CPU seconds in the measurement window."
+        },
+        "averagePercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakPercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "logicalProcessors": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "scope",
+        "seconds",
+        "averagePercent",
+        "peakPercent",
+        "logicalProcessors",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "ram": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "averageBytes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakBytes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "averagePercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakPercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "totalPhysicalBytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "scope",
+        "averageBytes",
+        "peakBytes",
+        "averagePercent",
+        "peakPercent",
+        "totalPhysicalBytes",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "display": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "initial": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "monitorWidth": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "monitorHeight": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "clientWidth": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "clientHeight": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "device": {
+                  "type": "string"
+                },
+                "pid": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "monitorWidth",
+                "monitorHeight",
+                "clientWidth",
+                "clientHeight",
+                "device",
+                "pid"
+              ],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "monitorWidth": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "monitorHeight": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "clientWidth": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "clientHeight": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "device": {
+                  "type": "string"
+                },
+                "pid": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "monitorWidth",
+                "monitorHeight",
+                "clientWidth",
+                "clientHeight",
+                "device",
+                "pid"
+              ],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "mapViewportAtReady": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "height": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "unit": {
+              "const": "physical_px"
+            },
+            "source": {
+              "type": "string"
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "unit",
+            "source",
+            "reason"
+          ],
+          "additionalProperties": true
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "initial",
+        "final",
+        "changed",
+        "mapViewportAtReady",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "capture": {
+      "type": "object",
+      "properties": {
+        "pixelsReadAtMs": {"type":"number","minimum":0},
+        "source": {
+          "type": "string"
+        },
+        "file": {
+          "enum": [
+            "capture.png",
+            null
+          ]
+        },
+        "width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "height": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "atMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "file",
+        "width",
+        "height",
+        "atMs",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "gpu": {
+      "type": "object",
+      "properties": {
+        "requested": {
+          "enum": [
+            "default",
+            "integrated",
+            "discrete"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "observed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "unverified",
+            "observed",
+            "verified",
+            "mismatch"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "requestedAdapterStatus": {
+          "enum": ["verified", "mismatch", "unverified"]
+        },
+        "preferenceReason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "adapters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "pnpId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "luid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "integrated": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "pnpId",
+              "luid",
+              "integrated"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "observedEvidence": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "renderer": {
+          "type": "object",
+          "required": ["source", "status", "adapterLuid", "vendorId", "deviceId", "gpuProcessId", "atMs", "reason"],
+          "properties": {
+            "source": {"enum": [
+              "chrome_cdp_angle_d3d11", "java2d_wgl_surface", "sdl_opengl_context", "jogl_opengl_context", "d3d11_dxgi_device"
+            ]},
+            "glVendor": {"type": "string", "minLength": 1, "maxLength": 200},
+            "glRenderer": {"type": "string", "minLength": 1, "maxLength": 200},
+            "glVersion": {"type": "string", "minLength": 1, "maxLength": 200},
+            "contextSamples": {
+              "type": "object", "required": ["readyAtMs", "measurementPhase"], "additionalProperties": false,
+              "properties": {
+                "readyAtMs": {"type": "integer", "maximum": -1},
+                "measurementPhase": {"enum": ["measurement_render", "completed_swap"]}
+              }
+            },
+            "status": {"enum": ["verified", "unavailable"]},
+            "adapterLuid": {"type": ["string", "null"], "pattern": "^0[xX][0-9a-fA-F]{8}_0[xX][0-9a-fA-F]{8}$"},
+            "vendorId": {"type": ["integer", "null"], "minimum": 1, "maximum": 65535},
+            "deviceId": {"type": ["integer", "null"], "minimum": 1, "maximum": 65535},
+            "gpuProcessId": {"type": ["integer", "null"], "minimum": 1, "maximum": 4294967295},
+            "atMs": {"type": ["integer", "null"], "minimum": 0},
+            "reason": {"type": ["string", "null"], "minLength": 1, "maxLength": 120}
+          },
+          "allOf": [{
+            "if": {"properties": {"source": {"enum": ["sdl_opengl_context", "jogl_opengl_context"]}, "status": {"const": "verified"}}},
+            "then": {"required": ["glVendor", "glRenderer", "glVersion"]}
+          }, {
+            "if": {"required": ["contextSamples"]},
+            "then": {"properties": {"source": {"enum": ["sdl_opengl_context", "jogl_opengl_context"]}, "status": {"const": "verified"}}}
+          }, {
+            "if": {"properties": {"source": {"const": "jogl_opengl_context"}, "status": {"const": "verified"}}},
+            "then": {"required": ["contextSamples"], "properties": {
+              "contextSamples": {"properties": {"measurementPhase": {"const": "measurement_render"}}}
+            }}
+          }],
+          "if": {"properties": {"status": {"const": "verified"}}},
+          "then": {"properties": {
+            "adapterLuid": {"type": "string"}, "vendorId": {"type": "integer"}, "deviceId": {"type": "integer"},
+            "gpuProcessId": {"type": "integer"}, "atMs": {"type": "integer"}, "reason": {"type": "null"}
+          }},
+          "else": {"properties": {"reason": {"type": "string"}}}
+        }
+      },
+      "required": [
+        "requested",
+        "method",
+        "observed",
+        "status",
+        "reason",
+        "preferenceReason",
+        "adapters",
+        "observedEvidence"
+      ],
+      "additionalProperties": true
+    },
+    "timelineMs": {"type":"integer","minimum":0,"maximum":600000},
+    "frameTimeline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version","source","startMs","endMs","complete","frameMs"],
+      "properties": {
+        "version": {"const":1}, "source": {"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+        "startMs": {"$ref":"#/$defs/timelineMs"}, "endMs": {"$ref":"#/$defs/timelineMs"}, "complete":{"type":"boolean"},
+        "frameMs": {"type":"array","maxItems":65536,"items":{"$ref":"#/$defs/timelineMs"}}
+      }
+    },
+    "targetLiveness": {
+      "type": "object",
+      "required": ["source", "status", "samples", "unresponsiveSamples", "reason"],
+      "properties": {
+        "source": { "enum": ["win32_window_message_pump", "chrome_cdp_renderer_main_thread"] },
+        "status": { "enum": ["responsive", "unresponsive", "unknown"] },
+        "samples": { "type": "integer", "minimum": 0, "maximum": 4096 },
+        "unresponsiveSamples": { "type": "integer", "minimum": 0, "maximum": 4096 },
+        "checks": {
+          "type": "array", "maxItems": 4096,
+          "items": {"type":"object","additionalProperties":false,"required":["startMs","endMs","outcome"],
+            "properties":{"startMs":{"$ref":"#/$defs/timelineMs"},"endMs":{"$ref":"#/$defs/timelineMs"},
+              "outcome":{"enum":["response","timeout"]}}}
+        },
+        "reason": { "enum": [null, "target_liveness_unavailable", "target_liveness_insufficient_evidence", "target_liveness_observation_interrupted"] }
+      },
+      "if": { "properties": { "status": { "const": "unknown" } } },
+      "then": { "properties": { "reason": { "type": "string" } } },
+      "else": { "properties": { "reason": { "type": "null" }, "samples": { "minimum": 2 } } },
+      "additionalProperties": false
+    },
+    "frames": {
+      "type": "object",
+      "properties": {
+        "frameTimes": { "$ref": "#/$defs/frameTimes" },
+        "source": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "fps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p95Ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pid": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "windowMs": { "type": ["integer", "null"], "minimum": 1, "maximum": 600000 },
+        "swapChain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "scope",
+        "fps",
+        "p95Ms",
+        "count",
+        "pid",
+        "swapChain",
+        "version",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "frameTimes": {
+      "type": "object",
+      "required": ["sampleCount", "p50Ms", "p95Ms", "p99Ms"],
+      "additionalProperties": false,
+      "properties": {
+        "sampleCount": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "p50Ms": { "type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 600000 },
+        "p95Ms": { "type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 600000 },
+        "p99Ms": { "type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 600000 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "sampleCount": { "minimum": 1 } } },
+          "then": { "properties": { "p50Ms": { "type": "number" } } },
+          "else": { "properties": { "p50Ms": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "sampleCount": { "minimum": 20 } } },
+          "then": { "properties": { "p95Ms": { "type": "number" } } },
+          "else": { "properties": { "p95Ms": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "sampleCount": { "minimum": 100 } } },
+          "then": { "properties": { "p99Ms": { "type": "number" } } },
+          "else": { "properties": { "p99Ms": { "type": "null" } } }
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "displayRefreshHz": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1000 },
+        "powerSource": { "enum": ["ac", "battery", "unknown"] },
+        "chromeEnergySaverPreference": { "const": "disabled" },
+        "computerName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "windowsBuild": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cpuName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "logicalProcessors": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "totalPhysicalBytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "targetRuntimeVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "memoryModules": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": {
+            "type": "object",
+            "properties": {
+              "capacityBytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "configuredSpeedMHz": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "required": [
+              "capacityBytes",
+              "configuredSpeedMHz"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "memoryModulesReason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "computerName",
+        "windowsBuild",
+        "cpuName",
+        "logicalProcessors",
+        "totalPhysicalBytes",
+        "targetRuntimeVersion"
+      ],
+      "additionalProperties": true
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "readyMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "warmupMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "plannedDurationMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "elapsedMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "samplePeriodMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "startUtc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "readyMs",
+        "warmupMs",
+        "plannedDurationMs",
+        "elapsedMs",
+        "samplePeriodMs",
+        "startUtc"
+      ],
+      "additionalProperties": true
+    },
+    "loadPercent": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "loadStats": {
+      "type": "object", "additionalProperties": false,
+      "required": ["meanPercent", "peakPercent", "validMs", "count"],
+      "properties": {
+        "meanPercent": {"$ref": "#/$defs/loadPercent"}, "peakPercent": {"$ref": "#/$defs/loadPercent"},
+        "validMs": {"type": "number", "minimum": 0, "maximum": 600000.00001},
+        "count": {"type": "integer", "minimum": 0, "maximum": 602}
+      }
+    },
+    "resourceLoad": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "logicalProcessors", "gpuAdapterLuid", "assessment", "summary"],
+      "properties": {
+        "version": {"const": 1},
+        "logicalProcessors": {
+          "type": "array", "uniqueItems": true, "maxItems": 256,
+          "items": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,4}):([0-9]|[1-5][0-9]|6[0-3])$"}
+        },
+        "gpuAdapterLuid": {"type": ["string", "null"], "pattern": "^0[xX][0-9a-fA-F]{8}_0[xX][0-9a-fA-F]{8}$"},
+        "assessment": {"enum": ["gpu_likely", "cpu_likely", "both_busy", "no_clear_limit", "near_refresh", "unresponsive", "no_frames", "insufficient_data"]},
+        "summary": {
+          "type": "object", "additionalProperties": false,
+          "required": ["logicalCpu", "targetThread", "gpu3d", "pairedSamples", "pairedMs", "gpuLimitedMs", "cpuLimitedMs", "bothBusyMs"],
+          "properties": {
+            "logicalCpu": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/loadStats"}},
+            "targetThread": {"$ref": "#/$defs/loadStats"}, "gpu3d": {"$ref": "#/$defs/loadStats"},
+            "pairedSamples": {"type": "integer", "minimum": 0, "maximum": 602},
+            "pairedMs": {"type": "number", "minimum": 0}, "gpuLimitedMs": {"type": "number", "minimum": 0},
+            "cpuLimitedMs": {"type": "number", "minimum": 0}, "bothBusyMs": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "cpuLogicalPercent": {"type": ["array", "null"], "maxItems": 256, "items": {"$ref": "#/$defs/loadPercent"}},
+        "targetThreadPercent": {"$ref": "#/$defs/loadPercent"},
+        "gpu3dPercent": {"$ref": "#/$defs/loadPercent"},
+        "atMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "intervalMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpuSeconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cpuPercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ramBytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ramPercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ramReason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "processIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "atMs",
+        "intervalMs",
+        "cpuSeconds",
+        "cpuPercent",
+        "ramBytes",
+        "ramPercent",
+        "ramReason",
+        "processIds"
+      ],
+      "additionalProperties": true
+    },
+    "round": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "elapsedUs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "startOffsetMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "on_time",
+            "late",
+            "incomplete"
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "changed",
+        "elapsedUs",
+        "startOffsetMs",
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "hudFps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source","scope","fps","count","attempts","windowMs","reason"],
+      "properties": {
+        "source": {"const":"windows_ocr_target_hud"},
+        "scope": {"const":"target_window_client"},
+        "fps": {"type":["number","null"],"minimum":0},
+        "count": {"type":"integer","minimum":0},
+        "attempts": {"type":"integer","minimum":0},
+        "windowMs": {"type":"integer","minimum":0,"maximum":600000},
+        "reason": {"type":["string","null"],"minLength":1,"maxLength":96}
+      },
+      "if": {"properties":{"reason":{"type":"null"}}},
+      "then": {"properties":{"fps":{"type":"number"},"count":{"minimum":1},"attempts":{"minimum":1},"windowMs":{"minimum":1}}},
+      "else": {"properties":{"fps":{"type":"null"},"count":{"const":0}}}
+    },
+    "applicationFrames": {
+      "type": "object",
+      "required": ["fps", "count", "windowMs", "source", "reason"],
+      "properties": {
+        "source": {"enum": ["canvas2d_draw_complete", "swing_paint_complete", null]},
+        "reason": {"enum": [null, "target_draw_reporting_unsupported", "target_draw_report_unavailable", "target_draw_measurement_incomplete"]},
+        "fps": {"type": ["number", "null"], "minimum": 0},
+        "count": {"type": ["integer", "null"], "minimum": 0, "maximum": 4294967295},
+        "windowMs": {"type": ["integer", "null"], "minimum": 1, "maximum": 600000}
+      },
+      "if": {"properties": {"reason": {"type": "null"}}},
+      "then": {"properties": {"fps": {"type": "number"}, "count": {"type": "integer"}, "windowMs": {"type": "integer"}, "source": {"type": "string"}}},
+      "else": {"properties": {"fps": {"type": "null"}, "count": {"type": "null"}, "windowMs": {"type": "null"}}},
+      "additionalProperties": false
+    },
+    "customFrames": {
+      "type": "object",
+      "required": ["fps", "count", "windowMs", "source", "reason"],
+      "properties": {
+        "frameTimes": { "$ref": "#/$defs/frameTimes" },
+        "source": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+        "version": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$" },
+        "reason": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9_]{0,95}$" },
+        "fps": { "type": ["number", "null"], "minimum": 0 },
+        "count": { "type": ["integer", "null"], "minimum": 0, "maximum": 4294967295 },
+        "windowMs": { "type": ["integer", "null"], "minimum": 1, "maximum": 600000 }
+      },
+      "if": { "properties": { "reason": { "type": "null" } } },
+      "then": { "properties": { "fps": { "type": "number" }, "count": { "type": "integer" }, "windowMs": { "type": "integer" } } },
+      "else": { "properties": { "fps": { "type": "null" }, "count": { "type": "null" }, "windowMs": { "type": "null" }, "frameTimes": false } },
+      "additionalProperties": false
+    },
+    "windowUpdates": {
+      "type": "object",
+      "properties": {
+        "p95Ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 96
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "windowMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 600000
+        },
+        "rateHz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "rateHz",
+        "p95Ms",
+        "count",
+        "source",
+        "reason",
+        "windowMs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"metrics": {"properties": {"gpu": {
+          "required": ["renderer"],
+          "properties": {"renderer": {"properties": {"source": {"const": "d3d11_dxgi_device"}}}}
+        }}}}
+      },
+      "then": {"properties": {"target": {"properties": {"kind": {"const": "native"}}}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "workload": {
+            "properties": {
+              "kind": {
+                "const": "timed"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "sha256": {
+                "required": [
+                  "targetEntry"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "data": {
+            "properties": {
+              "sha256": {
+                "required": [
+                  "positions.tsv",
+                  "workload.cfg"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

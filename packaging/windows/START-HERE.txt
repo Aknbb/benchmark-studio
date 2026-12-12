@@ -1,0 +1,71 @@
+Benchmark Studio 0.8.9 | Windows 10 and 11 x64
+==============================================
+
+1. Extract the entire ZIP into a short, writable path, such as C:\BenchStudio.
+   Keep the scripts, examples, tools and executable files together.
+2. Double-click "Start Benchmark Studio.cmd". The first launch downloads
+   about 270 MB into this folder and checks each download using SHA-256.
+   Allow approximately 1 GB of free space for setup. The client uses the
+   Microsoft Edge WebView2 Runtime. No build tools are required.
+3. In Tests, select Shared scenarios and both applications. Select only
+   "Conveyor sorting · light". In Run settings, choose Quick and one GPU.
+4. Check that the queue shows 2 runs. Click Start benchmark. Keep the apps
+   visible and in the foreground until both measurements finish.
+5. Open Frame analysis to review the results. The top-right menu lets you
+   change language or open the results folder. Keep the completed
+   .benchmark-suite.zip for optional upload to your own dashboard.
+
+Optional dashboard connection
+-----------------------------
+Use Connect dashboard or More actions > Dashboard connection.
+Enter the complete dashboard URL, including the base path if applicable.
+Test connection checks the address without sending results.
+Verify and save stores the address for this client and Windows user.
+Remove saved address restores the packaged default when available.
+Choose Send to dashboard on the results page when ready. Sent confirms
+delivery. Use Refresh publication to check which runs are public.
+
+Pause, resume or stop
+---------------------
+- Pause waits for the current run to finish. Use Ctrl+Alt+P when shown to
+  keep the measured app in front. Choose Resume to start the next run.
+- Studio asks Windows to keep the computer and display awake while running.
+  If Windows locks, Studio retries the interrupted run after unlock. A manual
+  pause stays in effect until you choose Resume.
+- Stop and keep results saves completed runs. Open History, select the
+  unfinished session and choose Resume benchmark to continue.
+- Cancel and discard results deletes only measurements from this launch.
+  Earlier results stay intact, including those saved before a resume.
+
+To see the handling icons, click "Parcel handling · billboards" in Shared
+scenarios. Hover over an icon for its name or open Details for the full
+list. Use Image source to switch between the two application views.
+
+To try a demo without Windows trace permissions, double-click
+"Preview Parcel Lab.cmd". Choose 1 or 2 for light sorting, or 3 or 4 for
+the moving billboards in Java2D or Three.js. Close the window to finish.
+Preview mode does not collect FPS or create a benchmark report.
+
+After setup, open BenchmarkStudio.App.exe directly to work offline.
+The dashboard is optional. Results stay local until you choose to send them.
+
+Troubleshooting
+---------------
+- If setup stops, read the console message. Check your connection and disk
+  space, then run the launcher again. For damaged or incomplete files,
+  extract a fresh copy into a new directory. Save your results first.
+- If Windows policy blocks a downloaded script, use a trusted source
+  checkout or consult your administrator.
+- If the client does not open, check that the WebView2 Runtime is installed.
+  https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+- If PresentMon reports a permission error, ask your administrator about
+  Performance Log Users membership. After a membership change, sign out
+  of Windows and sign in again before retrying.
+
+The launcher downloads Eclipse Temurin 21 JRE, Chrome for Testing and two
+Three.js modules for Parcel Lab. Use the bundled browser only for testing.
+See licenses/ for third-party notices and scripts/prepare-runtime.ps1 for
+the download locations and hashes.
+
+Illustrated guide, source code and support
+https://github.com/Aknbb/benchmark-studio#readme

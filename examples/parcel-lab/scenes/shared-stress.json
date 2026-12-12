@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "Conveyor sorting · heavy",
+  "parcelCount": 3300,
+  "lanes": 16,
+  "speed": 0.13,
+  "seed": 42,
+  "detail": "heavy",
+  "view": "sorting"
+}
