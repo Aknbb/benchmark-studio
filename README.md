@@ -16,12 +16,9 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/readme/quick-start.png">
-    <img src="docs/images/readme/desktop.gif" width="920" alt="Benchmark Studio previews Parcel Lab, sets three repeats on one GPU and opens a completed six-run comparison.">
-  </picture>
+  <img src="docs/images/readme/scenario-preview.gif" width="920" alt="Parcel handling · billboards shows six icons in Scenario summary. Details explains each icon, then Image source switches the preview from Three.js to Java2D.">
   <br>
-  <sub>Windows 10 / 11 x64 · English and Turkish · <a href="docs/images/readme/quick-start.png">Setup</a> · <a href="docs/images/readme/results.png">Results</a></sub>
+  <sub>Windows 10 / 11 x64 · English and Turkish · <a href="docs/images/readme/scenario-preview.gif">Open GIF</a> · <a href="docs/screenshots.md">Still images</a></sub>
 </p>
 
 > A smooth average can hide a visible pause. Benchmark Studio records the time between frames so you can select the same few seconds in several runs and see where they differ. The examples below use simulated measurements.
@@ -30,7 +27,7 @@
 
 - **Repeatable tests.** Choose applications, scenarios and GPUs. Set warm-up, measurement and screenshot times or use a preset.
 - **Frame analysis.** Compare FPS, frame intervals and long gaps across three repeats. Use PresentMon for displayed frames or a [custom frame source](docs/custom-fps.md) from your application.
-- **Local reports.** Review saved runs offline, resume an interrupted queue or [retry selected runs](docs/images/readme/retry.png).
+- **Local reports.** Review saved runs offline, resume an interrupted queue or [retry selected runs](docs/public-client.md#saving-and-retrying).
 - **Self-hosted dashboard.** Compare PCs, inspect individual measurements and control who can see results and screenshots.
 
 ## Quick start
@@ -56,16 +53,25 @@ The client requires [WebView2](https://developer.microsoft.com/en-us/microsoft-e
 
 Each app warms up for 3 seconds and records for 4 seconds. Allow 14 seconds in total, plus launch and save time. Measuring displayed frames requires Windows trace permissions. See [Troubleshooting](#troubleshooting) if PresentMon cannot start.
 
+<details>
+<summary>Watch the desktop walkthrough from setup to results</summary>
+
+![Studio previews two scenes, selects three repeats on one GPU and opens the six-run comparison.](docs/images/readme/desktop.gif)
+
+</details>
+
 ## Parcel Lab
 
 Two demo applications render the same conveyor scene with different graphics libraries. In **Preview Parcel Lab.cmd**, choose **3** or **4** to see the handling icons below. Options **1** and **2** open the light sorting scene.
 
 | Conveyor Monitor · Java2D | Parcel Sorter · Three.js / WebGL |
 | :---: | :---: |
-| <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/parcel-lab/reference/parcel-lab-billboards-conveyor-monitor.png"><img src="docs/images/readme/conveyor-monitor.gif" width="460" alt="Java2D renders marked parcels on six moving conveyor belts."></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/parcel-lab/reference/parcel-lab-billboards-parcel-sorter.png"><img src="docs/images/readme/parcel-sorter.gif" width="460" alt="The Three.js renderer shows the same shipment and handling icons."></picture> |
-| [Java source](examples/parcel-lab/java/) · [Still image](examples/parcel-lab/reference/parcel-lab-billboards-conveyor-monitor.png) | [Web source](examples/parcel-lab/web/) · [Still image](examples/parcel-lab/reference/parcel-lab-billboards-parcel-sorter.png) |
+| <img src="docs/images/readme/conveyor-monitor.gif" width="460" alt="Java2D renders marked parcels on six moving conveyor belts."> | <img src="docs/images/readme/parcel-sorter.gif" width="460" alt="The Three.js renderer shows the same shipment and handling icons."> |
+| [Java source](examples/parcel-lab/java/) | [Web source](examples/parcel-lab/web/) |
 
-The animations use a fixed playback speed. Both apps read the same [scene file](examples/parcel-lab/scenes/shared-billboards.json). In Studio, use **Image source** to [switch between the reference images](docs/images/readme/parcel-icons.png) without changing the test queue.
+Both apps read the same [scene file](examples/parcel-lab/scenes/shared-billboards.json). The animations play at a fixed speed.
+
+To see the [six handling icons](docs/images/readme/scenario-preview.gif) in **Scenario summary**, click **Parcel handling · billboards** under **Shared scenarios**. Open **Details** for the meaning of each icon. Use **Image source** to switch between the two renderers without changing the queue. The light sorting scene has no handling icons.
 
 <details>
 <summary>Explore all six scenarios and run the demos from source</summary>
@@ -126,15 +132,12 @@ Switch from **Quick** to **3 repeats** in **Run settings**. With two apps, one s
 ### Frame analysis
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/readme/frame-analysis.png">
-    <img src="docs/images/readme/frame-analysis.gif" width="920" alt="Selecting seconds 5 to 8 across three Parcel Sorter runs and locating a gap of 184 milliseconds in the third run.">
-  </picture>
+  <img src="docs/images/readme/frame-analysis.gif" width="920" alt="Selecting seconds 5 to 8 across three Parcel Sorter runs and locating a gap of 184 milliseconds in the third run.">
 </p>
 
-In the [selected three seconds](docs/images/readme/frame-analysis.png), repeat 2 delivered **144 frames** with no gap above 100 ms. Repeat 3 delivered **130 frames** and had one **184 ms** gap. It still met the 30 FPS target in every full second. Choose **Longest gap** to pinpoint the pause.
+In the [selected three seconds](docs/images/readme/frame-analysis.gif), repeat 2 delivered **144 frames** with no gap above 100 ms. Repeat 3 delivered **130 frames** and had one **184 ms** gap. It still met the 30 FPS target in every full second. Choose **Longest gap** to pinpoint the pause.
 
-[Timing profiles](docs/public-client.md#benchmark-timing) · [Custom timing](docs/images/readme/custom-timing.png) · [Reading frame times](docs/public-client.md#inspecting-frame-times) · [Saving and retrying](docs/public-client.md#saving-and-retrying)
+[Timing profiles](docs/public-client.md#benchmark-timing) · [Custom timing](docs/screenshots.md#custom-timing) · [Reading frame times](docs/public-client.md#inspecting-frame-times) · [Saving and retrying](docs/public-client.md#saving-and-retrying)
 
 <details>
 <summary>Pause a queue or require the full scenario list</summary>
@@ -175,13 +178,10 @@ Omit the file or set the value to `false` to allow selection. Invalid files bloc
 Extract the [dashboard ZIP](https://github.com/Aknbb/benchmark-studio/releases/download/v0.8.9/benchmark-studio-0.8.9-dashboard-windows-x64.zip) and run **Try Dashboard Demo.cmd**. Open <http://127.0.0.1:8766/demo/> if the browser does not open automatically. The demo uses a temporary database. Press `Ctrl+C` in the console to stop it.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/readme/dashboard.png">
-    <img src="docs/images/readme/dashboard.gif" width="920" alt="The dashboard compares FPS, CPU and RAM, then shows the two demo PCs, the scenario catalog and four measurements.">
-  </picture>
+  <img src="docs/images/readme/dashboard.gif" width="920" alt="The dashboard compares FPS, CPU and RAM, then shows the two demo PCs, the scenario catalog and four measurements.">
 </p>
 
-In [Summary](docs/images/readme/dashboard.png), Conveyor Monitor averages **50.35 FPS**. Select the value to see the two readings behind it, **58.5 FPS** and **42.2 FPS**. Filter by **Computer** to inspect each PC or open [Scenarios](docs/images/readme/scenarios.png) to see the workload.
+In [Summary](docs/images/readme/dashboard.gif), Conveyor Monitor averages **50.35 FPS**. Select the value to see the two readings behind it, **58.5 FPS** and **42.2 FPS**. Filter by **Computer** to inspect each PC or open **Scenarios** to see the workload.
 
 ### Share a suite
 
